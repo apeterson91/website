@@ -6,3 +6,7 @@ public/
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Python caches
+__pycache__/
+.pytest_cache/
