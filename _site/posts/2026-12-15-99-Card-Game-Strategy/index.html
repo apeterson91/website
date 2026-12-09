@@ -472,10 +472,15 @@ window.Quarto = {
 -->
 <section id="the-holidays-are-card-game-season" class="level1 page-columns page-full">
 <h1>The holidays are card-game season</h1>
-<p>The holiday season has me feeling all the usual warm feelings that come from seeing family and friends, eating delicious foods and getting to spend time playing games of all sorts. One particular card game I enjoyed this most recent Thanksgiving is called <a href="https://bicyclecards.com/how-to-play/99-ninety-nine">“99”</a>. If you’re not familiar with it, 99 is a great holiday game because it needs one standard card deck and the rules are simple enough to fit on an index card. It also has a simple decision each player has to make on every turn, <em>which of my three cards do I play?</em>, that makes the game relatively easy to analyze as we will in this post.</p>
+<p>The holiday season has me feeling all the usual warm feelings that come from seeing family and friends, eating delicious foods and getting to spend time playing games of all sorts. One particular card game I enjoyed this most recent Thanksgiving is called <a href="https://bicyclecards.com/how-to-play/99-ninety-nine">“99”</a>. If you’re not familiar with it, 99 is a great holiday game because it needs one standard card deck and the rules are simple enough to fit on an index card. It also has a simple decision each player has to make on every turn, <em>which of my three cards do I play?</em>. It’s not uncommon that most people playing this game start to notice a specific pattern will help them win - this post examines varying strategies and just how effective they are at helping a competitive 99 player win their family’s holiday game.</p>
 <section id="how-to-play-99" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="how-to-play-99">How to play 99</h2>
-<p>Each player holds three cards. On your turn you play one card onto a shared pile, announce the new running total, and draw a replacement. The total starts at 0. Whoever pushes the total over 99 is out. Everyone else keeps playing, and the last player left wins.</p>
+<p>The rules for 99 are straightforward:</p>
+<ol type="1">
+<li>Each player starts holding three cards dealt from a shuffled deck.</li>
+<li>On your turn you play one card onto a shared pile, announce the new running total, according to the rules below and draw a replacement card.</li>
+<li>The total starts at 0. Whoever pushes the total over 99 is out. Everyone else keeps playing, and the last player left wins.</li>
+</ol>
 <p>The cards change the total like this:</p>
 <table class="caption-top table">
 <thead>
@@ -528,7 +533,14 @@ The bicycle card game rules has 4 reverse play instead of a jack but the probabi
   * The total can go negative (a 10 played at 4 gives -6)? Or clamp at 0?
   * No passing: if every card busts you, you lose.
   * Draw back to 3 every turn; reshuffle the discards when the deck runs out. -->
-<p>A few further rule details: 1. The total may dip below zero 2. You always draw back to three cards, 3. The discard pile is reshuffled when the deck runs out 4. If every card in your hand would bust you, you are out. 5. After a player is eliminated play carries on from the same total to the next player.</p>
+<p>A few further rule details:</p>
+<ol type="1">
+<li>The total may dip below zero</li>
+<li>You always draw back to three cards,</li>
+<li>The discard pile is reshuffled when the deck runs out</li>
+<li>If every card in your hand would bust you, you are out.</li>
+<li>After a player is eliminated play carries on from the same total to the next player.</li>
+</ol>
 <p>Here is one simulated game between two hypothetical players using two different kinds of strategies we’ll study later, to make the rules concrete.</p>
 <div class="cell">
 <details class="code-fold">
@@ -545,11 +557,11 @@ The bicycle card game rules has 4 reverse play instead of a jack but the probabi
 </div>
 </div>
 </div>
-<p>This game lasted 24 turns between the two players and we can see a pattern that often characterizes these games. Initially there is a slow ascent in the running total. Until some point at which someone plays a king. After that the main goal of each player is to simply avoid “busting” and running the total past 99.</p>
+<p>This game lasted 24 turns between the two players and we can see a pattern that often characterizes these games. Initially there is a slow ascent in the running total, until some point at which someone plays a king. After that the main goal of each player is to simply avoid “busting” and running the total past 99.</p>
 </section>
 <section id="the-key-to-stay-bust-free" class="level2">
 <h2 class="anchored" data-anchor-id="the-key-to-stay-bust-free">The key to stay bust-free</h2>
-<p>Five ranks can never bust you: 5, 9, 10, Jack and King. Call those the <strong>safe cards</strong>. Everything else is only playable when there is room under 99. This makes the game mechanic really about <em>when to spend your safe cards</em>. In my recent holiday playing I used a straightforward strategy that proved very effective, though as with all things involving random draws and other players’ choices it wasn’t 100% effective. This post is about trying to quantify just how effective different strategies are and understand how one might conceptualize their best chance at playing this game.</p>
+<p>Five cards never bust you: 5, 9, 10, Jack and King. Let’s call those the <strong>safe cards</strong>. Everything else is only playable when there is room under 99. This makes the game mechanic really about <em>when to spend your safe cards</em>. In my recent holiday playing I used a straightforward strategy that proved very effective, though as with all things involving random draws and other players’ choices it wasn’t 100% effective. In this post we’ll try to quantify just how effective different strategies are and understand how one might conceptualize their best chance at playing this game.</p>
 </section>
 </section>
 <section id="analytic-results-what-we-can-say-by-hand" class="level1">
@@ -591,7 +603,7 @@ P(\text{stuck at } t) = \frac{\binom{n_{\text{bad}}(t)}{3}}{\binom{52}{3}}.
 </div>
 </div>
 </div>
-<p><strong>Toward an exact answer.</strong> Could we skip simulation and solve for the best decision rule directly? One way in is the <em>infinite-deck approximation</em>; pretend every card drawn is an independent draw from the 13 possible cards, each with probability <span class="math inline">\(\frac{1}{13}\)</span>. That throws away card counting, but it makes the game small. With two players, everything I need to decide my move is the running total (0 to 99) and the three cards in my hand. Ignoring suits, there are <span class="math inline">\(\binom{15}{3} = 455\)</span> possible hands, so only <span class="math inline">\(100 \times 455 = 45{,}500\)</span> states. For each state we can write down the probability of winning if I play each legal card, and the best rule picks the card with the highest one.</p>
+<p><strong>Toward an exact answer.</strong> Could we skip simulation and solve for the best decision rule directly? One thought towards that goal is to use an <em>infinite-deck approximation</em>; pretend every card drawn is an independent draw from the 13 possible cards, each with probability <span class="math inline">\(\frac{1}{13}\)</span>. In theory, if there are only two players, everything I need to decide my move is the running total (0 to 99) and the three cards in my hand. Ignoring suits, there are <span class="math inline">\(\binom{15}{3} = 455\)</span> possible hands, so only <span class="math inline">\(100 \times 455 = 45{,}500\)</span> states. For each state we can write down the probability of winning if I play each legal card, and the best rule picks the card with the highest one.</p>
 <p>Here’s how I think about computing those probabilities. If we fix the cards in my hand, all the remaining uncertainty sits with my opponents: the three cards each of them holds and the decision rule they use to pick one. If we also fix a decision rule for them (say they play aggressively), the only thing left that is random is the draw that fills their hand. Averaging over those draws tells us, for each card I could play, the probability that it leads to a win against that style of play. Picking the card with the highest probability is the <em>best response</em> to that opponent.</p>
 <p>A few caveats keep this from being a one-liner. “Leads to a win” has to assume I keep playing well afterwards, with the replacement cards I draw too. Since a 5 or a 10 lowers the total, a 9 or a Jack leaves it alone, and a King jumps straight to 99, the game can loop, so there is no clean last move to work backward from. Instead we would make repeated passes over all the states (value iteration) until the win probabilities settle. An opponent’s hand also isn’t a fresh random draw each turn. It builds up under their own rule: someone who hoards safe cards is usually holding a few. Letting the opponent best-respond back, and repeating until neither of us wants to change, deals with that. Finally, with elimination a game with <span class="math inline">\(n\)</span> players only ever turns into one with <span class="math inline">\(n - 1\)</span>, so we could solve heads-up first and build up from there.</p>
 <p>That is a post of its own, so here we take the simpler road and simulate. I’ll come back to the exact solution, and how close the strategies below get to it, in a future post if possible.</p>
