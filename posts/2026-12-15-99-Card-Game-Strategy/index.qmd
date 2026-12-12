@@ -1,12 +1,11 @@
 ---
-title: "A Statistican Plays 99"
+title: "A Statistician Plays 99"
 description: "Decision rules for a holiday card game"
 author:
  - name: "Adam Peterson"
-date: "2026-12-15"
+date: "2026-12-12"
 categories: ["Statistics", "Simulation", "Games"]
 bibliography: refs.bib
-draft: true
 format:
   html:
     toc: true
@@ -43,7 +42,7 @@ n_decks <- 5000L
 
 strategies <- c(
   "random", "cautious", "aggressive", "hoarder",
-  "threshold:80", "kingdump", "lookahead"
+  "threshold:80", "kingdump"
 )
 ```
 
@@ -55,12 +54,11 @@ playing games of all sorts. One particular card game I enjoyed this most recent
 Thanksgiving is called
 ["99"](https://bicyclecards.com/how-to-play/99-ninety-nine). If you're not
 familiar with it, 99 is a great holiday game because it needs one standard card
-deck and the rules are simple enough to fit on an index card. It also has a
-simple decision each player has to make on every turn, *which of my three cards
-do I play?*. It's not uncommon that most people playing this game start to
-notice a specific pattern will help them win - this post examines varying 
-strategies and just how effective they are at helping a competitive 99 player
-win their family's holiday game.
+deck, the rules are simple and all you really need to know to play is basic
+addition and subtraction. Most people who play for a while start to notice
+patterns that seem to help them win. This post puts a few of those strategies to
+the test and measures just how much they help a competitive 99 player win their
+family's holiday game.
 
 ## How to play 99
 
@@ -68,7 +66,7 @@ The rules for 99 are straightforward:
 
 1.  Each player starts holding three cards dealt from a shuffled deck.
 2.  On your turn you play one card onto a shared pile, announce the new running
-    total, according to the rules below and draw a replacement card.
+    total (using the card values below), and draw a replacement card.
 3.  The total starts at 0. Whoever pushes the total over 99 is out. Everyone
     else keeps playing, and the last player left wins.
 
@@ -81,31 +79,30 @@ The cards change the total like this:
 | 5 | −5 |
 | 9 | 0 (no change) |
 | 10 | −10 |
-| Jack | 0, and reverses the direction of play[^1]  |
+| Jack | 0, and reverses the direction of play[^1] |
 | Queen | +10 |
 | King | sets the total to exactly 99 |
 
 <aside>
-The bicycle card game rules has 4 reverse play instead of a jack but the 
-probabilities and strategy we discuss below is the same.
+These are the house rules my family plays. The
+[Bicycle rules](https://bicyclecards.com/how-to-play/99-ninety-nine) differ in
+a few places: a 4 reverses play instead of a Jack, a 5 adds 5, Jacks add 10,
+and an Ace counts as 1 or 11. The exact numbers below are for our version,
+but much of the same logic carries over.
 </aside>
-<!-- TODO(Adam): confirm the open questions from the outline and edit this list
-(each is a setting in python/py99/rules.py):
-  * Ace is always +1 (not 1 or 11)?
-  * The total can go negative (a 10 played at 4 gives -6)? Or clamp at 0?
-  * No passing: if every card busts you, you lose.
-  * Draw back to 3 every turn; reshuffle the discards when the deck runs out. -->
 
-A few further rule details: 
+A few further rule details:
 
-  1. The total may dip below zero
-  2. You always draw back to three cards,
-  3. The discard pile is reshuffled when the deck runs out
-  4. If every card in your hand would bust you, you are out. 
-  5. After a player is eliminated play carries on from the same total to the next player.
+1.  An Ace always counts as 1.
+2.  The total may dip below zero (a 10 played at 4 gives −6).
+3.  You always[^2] draw back to three cards, and the discard pile is reshuffled
+    when the deck runs out.
+4.  There is no passing: if every card in your hand would bust you, you are out.
+5.  After a player is eliminated, play carries on from the same total with the
+    next player.
 
 Here is one simulated game between two hypothetical players using two
-different kinds of strategies we'll study later, to make the rules concrete.
+different kinds of strategies we'll study later.
 
 ```{r}
 #| label: example-game
@@ -116,40 +113,42 @@ example <- run_example_game(py99, c("hoarder", "aggressive"), seed = seed)
 plot_example_game(example)
 ```
 
-This game lasted 24 turns between the two players and we can see a pattern
+This game lasted `r nrow(example)` turns, and it shows a pattern
 that often characterizes these games. Initially there is a slow ascent in the
-running total, until some point at which someone plays a king. After that the
+running total, until some point at which someone plays a King. After that the
 main goal of each player is to simply avoid "busting" and running the total
-past 99. 
+past 99.
 
-## The key to stay bust-free
+## The key to staying bust-free
 
-Five cards never bust you: 5, 9, 10, Jack and King. Let's call those the **safe
-cards**. Everything else is only playable when there is room under 99. This 
-makes the game mechanic really about *when to spend your safe cards*. In my
-recent holiday playing I used a straightforward strategy that proved very
-effective, though as with all things involving random draws and other 
-players' choices it wasn't 100% effective. In this post we'll try to quantify
-just how effective different strategies are and understand how one might 
-conceptualize their best chance at playing this game.
+Card players call each card value (Ace, 2, 3, ..., Jack, Queen, King) a
+**rank**; a deck has 13 ranks, with four cards of each, one per suit. In this
+game, five ranks always keep you safe: 5, 9, 10, Jack and King. Let's call those
+the **safe cards**. Everything else is only playable when there is room
+under 99. This makes the game really about *when to spend your safe cards*. In
+my recent holiday games I used a straightforward strategy that worked very well,
+though as with anything involving random draws and other players' choices, it
+didn't win every time. Below we'll try to quantify just how effective
+different strategies are and understand how one might conceptualize their best
+chance at playing this game.
 
-# Analytic Results: What we can say by hand
+# Analytic results: what we can say by hand
 
-We'll start our analysis by looking at some basic analytic results; what can
-we say theoretically about the game's properties with absolute certainty
-based solely on what we know about the game's rules.
+We'll start with some basic analytic results: what we can say about the game,
+based only on its rules.
 
 ```{r}
 #| label: safe-math
 p_no_safe <- choose(32, 3) / choose(52, 3)
 ```
 
-**Safe cards.** If you count up all the 9's Kings, Jacks, 5's and 10's then 
-you'll find that there are 20 safe cards in 52. Consequently, a fresh 3-card
-hand holds no safe card with probability $\binom{32}{3} / \binom{52}{3}
-= 4{,}960 / 22{,}100 \approx `r round(p_no_safe, 3)`$. So roughly one in 
-five hands won't start with a "safe card". A smart player will try to accrue
-those as quickly as possible before the total reaches 99 and they become stuck.
+**Safe cards.** If you count up all the 5s, 9s, 10s, Jacks and Kings, you'll
+find that there are 20 safe cards in 52. Consequently, a fresh 3-card hand holds
+no safe card with probability $\binom{32}{3} / \binom{52}{3} = 4{,}960
+/ 22{,}100 \approx `r round(p_no_safe, 3)`$.[^choose] So a bit more than one in five
+hands won't start with a safe card. A smart player will try to accrue those as
+quickly as possible in the early stages of the game before the total reaches 99
+and they become stuck.
 
 **Forced moves.** At a given total $t$, a card is "bad" if it would push the
 total over 99. If $n_{\text{bad}}(t)$ of the 52 cards are bad, a random hand is
@@ -159,10 +158,10 @@ $$
 P(\text{stuck at } t) = \frac{\binom{n_{\text{bad}}(t)}{3}}{\binom{52}{3}}.
 $$
 
-The curve is zero below 89 (a Queen at 89 still lands on 99) and climbs to
+The curve is zero up to and including 89 (a Queen at 89 still lands on 99) and climbs to
 `r round(p_no_safe, 2)` at 99, where every non-safe card is bad. The red points
-are Monte Carlo estimates from our simulation code. Nice to see the analytic
-and simulation results agree with one another.
+are Monte Carlo estimates from our simulation code, and it's reassuring to
+see the analytic and simulated results agree.
 
 ```{r}
 #| label: stuck-curve
@@ -176,64 +175,36 @@ simulated <- cached("stuck_mc",
     seed = seed
   ) |>
     cols_to_tibble()
-) 
+)
 plot_stuck(analytic, simulated)
 ```
 
-**Toward an exact answer.** Could we skip simulation and solve for the best
-decision rule directly? One thought towards that goal is to use an
-*infinite-deck approximation*; pretend every card drawn is an independent draw
-from the 13 possible cards, each with probability $\frac{1}{13}$. In theory, if
-there are only two players, everything I need to decide my move is the running
-total (0 to 99) and the three cards in my hand. Ignoring suits, there are
-$\binom{15}{3} = 455$ possible hands, so only $100 \times 455 = 45{,}500$
-states. For each state we can write down the probability of winning if I play
-each legal card, and the best rule picks the card with the highest one.
+While the two results above flesh out some basic intuitions about the game,
+they don't tell us which decision rule to follow when it's our turn. We'll look
+at simulation results below that show us, empirically, how different decision
+rules play out. It's fair to ask whether we could skip simulation and solve for
+the best decision rule directly. The short answer is not easily: the game loops
+(5s and 10s lower the total, and 9s and Jacks leave it alone), the deck is
+finite, and we can't see our opponents' cards. In principle a simplified
+two-player version can be solved, and I'll explore that in a follow-up post.
+For now, we'll be satisfied with simulations.
 
-Here's how I think about computing those probabilities. If we fix the cards
-in my hand, all the remaining uncertainty sits with my opponents: the three
-cards each of them holds and the decision rule they use to pick one. If we
-also fix a decision rule for them (say they play aggressively), the only thing
-left that is random is the draw that fills their hand. Averaging over those
-draws tells us, for each card I could play, the probability that it leads to a
-win against that style of play. Picking the card with the highest probability
-is the *best response* to that opponent.
-
-A few caveats keep this from being a one-liner. "Leads to a win" has to assume
-I keep playing well afterwards, with the replacement cards I draw too. Since a
-5 or a 10 lowers the total, a 9 or a Jack leaves it alone, and a King jumps
-straight to 99, the game can loop, so there is no clean last move to work
-backward from. Instead we would make repeated passes over all the states
-(value iteration) until the win probabilities settle. An opponent's hand also
-isn't a fresh random draw each turn. It builds up under their own rule: someone
-who hoards safe cards is usually holding a few. Letting the opponent
-best-respond back, and repeating until neither of us wants to change, deals
-with that. Finally, with elimination a game with $n$ players only ever turns
-into one with $n - 1$, so we could solve heads-up first and build up from
-there.
-
-That is a post of its own, so here we take the simpler road and simulate.
-I'll come back to the exact solution, and how close the strategies below get
-to it, in a future post if possible.
-
-# Simulation Study
-
-With a finite deck, and three or more players the state space is far too large 
-to solve exactly, so from here on we simulate.
+# Simulation study
 
 ## Decision rules
 
 A *decision rule* is a function from what a player can see (their hand, the
 running total, the cards played since the last reshuffle, and how many players
-are left) to the card they play. In my own play, for example, I found that I 
-always wanted to hold onto as many of the "safe" cards as possible so that when
-we reached 99 I would be ready to save myself for as long as possible from a 
-"bust hand". Additionally, I would always play my highest ranked card as soon
-as possible if it it was a valid play, to heighten my chances - the same logic
-shown above in the "forced moves" plot. I call this strategy the "Hoarder" rule
-below and list a few other variants alongside it for comparison. You can
-see how these are implemented as python classes with a `choose()` method in
-the github repo.
+are left) to the card they play. This is a more formal term for what we might
+consider a player's strategy. In my own play, for example, I always wanted to
+hold onto as many safe cards as possible, so that once we reached 99 I could
+hold off a "bust hand" for as long as possible. I also played my highest-value
+non-safe card whenever it was legal, pushing the total up toward the zone where,
+as the forced-moves plot shows, my opponent's chance of being stuck climbs
+quickly. I call this strategy the "Hoarder" rule below and list a few other
+rules alongside it for comparison. Each one is a Python class with a `choose()`
+method in the [GitHub
+repo](https://github.com/apeterson91/website/tree/master/posts/2026-12-15-99-Card-Game-Strategy/python/py99/strategies.py).
 
 | Rule | How it chooses a card | Intuition it tests |
 |:-----|:----------------------|:-------------------|
@@ -242,13 +213,11 @@ the github repo.
 | Aggressive | The legal card that raises the total most | Push the next player toward 99 |
 | Hoarder | The largest non-safe card; spend 5, 9, 10, J, K only when forced, King last | Safe cards are a scarce resource |
 | Threshold(τ) | Aggressive below total τ, Hoarder above it | One tunable knob |
-| King-dump | Play a King as soon as you hold one, otherwise Hoarder | Is setting 99 early a weapon or a waste? |
-| Lookahead | The card that maximizes the chance the next player has no legal card, given the cards seen so far | Does card counting pay off? |
+| KingDump | Play a King as soon as you hold one, otherwise Hoarder | Is setting 99 early a weapon or a waste? |
 
-<!-- TODO(Adam): check the tie-breaking choices in python/py99/strategies.py.
-In particular, the order Hoarder gives up safe cards (9/J first, then 5, then
-10, King last), and that Lookahead treats the next player's hand as a fresh
-draw from the unseen cards. -->
+One detail matters for the rules above. When Hoarder is forced to spend a
+safe card, it keeps the total as high as possible (a 9 or Jack first, then a
+5, then a 10) and saves the King for last.
 
 The main question is whether Hoarder, or a tuned Threshold(τ), beats the
 simpler rules, and by how much.
@@ -259,7 +228,7 @@ outcome barely moved (see @fig-threshold-sweep in the
 
 ## Design
 
-- **Two-player match up.** We shuffle `r format(n_decks, big.mark = ",")`
+- **Two-player matchups.** We shuffle `r format(n_decks, big.mark = ",")`
   decks. Every pair of rules plays each deck twice, once with each rule going
   first, for `r format(2 * n_decks, big.mark = ",")` games per matchup. That is
   enough for a Monte Carlo standard error of at most 0.005 on a win rate. Each
@@ -287,8 +256,8 @@ games <- cached("round_robin",
 
 ## Head to head
 
-We'll start our analysis with two player games, since they offer a clean 
-comparison, and it is also how every multi-player game ends.
+We'll start with two-player games, since they offer a clean comparison and
+every multi-player game ends as one.
 
 ```{r}
 #| label: win-matrix
@@ -300,19 +269,28 @@ bt_order <- bt$strengths |>
   arrange(estimate) |>
   pull(strategy)
 plot_win_matrix(wm, order = bt_order)
+
+pct <- \(x) scales::percent(x, accuracy = 1)
+hoarder_p <- wm |>
+  filter(strategy_a == "Hoarder", !self_play) |>
+  pull(p)
+aggr_vs_cautious <- wm |>
+  filter(strategy_a == "Aggressive", strategy_b == "Cautious") |>
+  pull(p)
 ```
 
-In the plot above we can see that the "Hoarder" strategy does the best when
-comparing across different play styles, winning anywhere from 3% to 27% more than
-a 50% random win rate. However, it is less effective than a match-up
-between an aggressive play strategy and a cautious one as we can see on the 
-left hand side of the plot.
-
+Hoarder is the only rule that beats every other rule head to head, winning
+between `r pct(min(hoarder_p))` and `r pct(max(hoarder_p))` of its games
+depending on the opponent. Its edge over the stronger rules is modest, though.
+The most lopsided matchup in the plot doesn't involve Hoarder at all:
+Aggressive beats Cautious `r pct(aggr_vs_cautious)` of the time, because
+Cautious is the weakest rule in the set.
 
 ## One strength score per rule
 
-A win-rate matrix is hard to summarize, so we fit a **Bradley-Terry model**
-[@bradley1952rank]. Each rule $i$ gets a strength $s_i > 0$, and
+If we want an easier way to summarize the matrix above, we can use a
+**Bradley-Terry model** [@bradley1952rank]. Each rule $i$ gets a strength
+$s_i > 0$, and
 
 $$
 P(i \text{ beats } j) = \frac{s_i}{s_i + s_j}.
@@ -322,26 +300,20 @@ Writing $\beta_i = \log s_i$ turns this into a logistic regression,
 $\operatorname{logit} P(i \text{ beats } j) = \beta_i - \beta_j$, fit to the
 game outcomes with Random fixed at $\beta = 0$. We also add a term for who went
 first; the full model, written in the notation of our A-versus-B game
-records, is in the [appendix](#sec-appendix-bt). The [BradleyTerry2](https://cran.r-project.org/package=BradleyTerry2)
-package fits the same model [@turner2012bradley]; here a plain `glm()` keeps
-the setup visible.
+records, is in the [appendix](#sec-appendix-bt).
 
 ```{r}
 #| label: bt
 #| fig-height: 3.5
 #| fig-cap: "Bradley-Terry strengths with 95% intervals, on the log-odds scale relative to Random."
+first <- bt$first_player
 plot_bt(bt$strengths)
 ```
 
-In the above plot we see the same pattern reduced to a one strategy v. one
-comparison. The Hoarder strategy I used is the best in this set-up with the
-others trailing behind and the "Cautious" strategy inferior even to a random
-choice rule.
+The plot above shows each rule's strength along with its uncertainty interval.
+We can see here that the Hoarder strategy comes out on top, even when taking
+into account uncertainty associated with random sampling from card decks.
 
-```{r}
-#| label: first-player
-first <- bt$first_player
-```
 <aside>
 The log-odds gap between going first and going second is
 `r round(2 * first[1, "Estimate"], 3)` (SE `r round(2 * first[1, "Std. Error"], 3)`).
@@ -349,30 +321,29 @@ Between two equally strong players, the one who goes first wins
 `r scales::percent(plogis(first[1, "Estimate"]), accuracy = 0.1)` of the time.
 </aside>
 
-
-<!-- TODO(Adam): every strategy here only plays legal cards, so every bust is
-"forced" (no legal card). The interesting story is *why* a player ran out of
-safe cards. A follow-up could track how many safe cards each rule spent before
-the total passed 89. -->
+<!-- Follow-up idea (from the original TODO): every strategy here only plays
+legal cards, so every bust is "forced" (no legal card). The interesting story
+is *why* a player ran out of safe cards. A follow-up could track how many safe
+cards each rule spent before the total passed 89. -->
 
 ## Four at the table
 
 With more players the game runs in stages. Each bust knocks one player out and
 play carries on from the same total, until two are left and the endgame is
-1 v. 1. Here is one four-player game, with each knockout marked by an X.
+one-on-one. Here is one four-player game, with each knockout marked by an X.
 
 ```{r}
 #| label: example-table
 #| fig-width: 9
 #| fig-height: 5
 #| fig-cap: "One four-player game to the last player standing. Each card is tinted by who played it. A red X marks a bust; play then carries on from the same total."
-table_specs <- c("hoarder", "lookahead", "aggressive", "random")
+table_specs <- c("hoarder", "kingdump", "aggressive", "random")
 example_4p <- run_example_game(py99, table_specs, seed = seed)
 plot_example_game(example_4p, card_size = 6)
 ```
 
-Now we'll simulate 10,000 games from 2,500 decks switching who goes first on
-each deck.
+Below you'll see the results from 10,000 simulated games from 2,500 decks,
+rotating the seats on each deck so every rule leads once.
 
 ```{r}
 #| label: tables
@@ -382,7 +353,7 @@ tbl <- cached("tables_4p_elim_carry",
   run_tables(py99, table_specs, n_decks = 2500L, seed = seed)
 )
 
-tbl |>
+tbl_summary <- tbl |>
   filter(!draw) |>
   group_by(strategy) |>
   summarise(
@@ -391,7 +362,9 @@ tbl |>
     median_place   = median(place),
     se_win         = sqrt(win_rate * (1 - win_rate) / n())
   ) |>
-  arrange(desc(win_rate)) |>
+  arrange(desc(win_rate))
+
+tbl_summary |>
   mutate(across(c(win_rate, first_out_rate, se_win),
                 \(x) scales::percent(x, accuracy = 0.1))) |>
   knitr::kable(col.names = c(
@@ -399,7 +372,6 @@ tbl |>
     "Median place", "SE (win)"
   ), align = "lrrrr")
 ```
-
 
 ```{r}
 #| label: places
@@ -409,25 +381,26 @@ plot_places(tbl)
 ```
 
 If the four rules were equally good, each would win 25% of games, go out first
-25% of the time, and finish in each place equally often but here again, we see
-that the Hoarder strategy has a strong advantage, even against the "Lookahead"
-counting cards strategy the "Hoarder" wins 34% of the time and is the least 
-likely to bust first.
+25% of the time, and finish in each place equally often. Instead, Hoarder again
+has a clear advantage. KingDump finishes second. It plays exactly like Hoarder
+except that it spends its Kings right away, and that one difference costs it
+about `r with(tbl_summary, round(100 * (win_rate[strategy == "Hoarder"] - win_rate[strategy == "KingDump"])))` percentage points of wins, which suggests that spending a King early
+is more a waste than a weapon.
 
 # So, is there a best way to play?
 
-So my intuition was right, born out here by the analytical and simulated
-results: if you want to maximize your odds of winning 99 you
-need to save your safe cards as much as possible and play your highest ranking
-cards for as long as you're able to!
+My intuition was right, and both the analytic and the simulated results bear it
+out: if you want to maximize your odds of winning 99, save your safe cards for
+as long as you can and play your highest non-safe cards while you're able to.
+Obviously in your own game, you'll have a different combination of styles and
+strategies, so this strategy may prove more or less effective. Still, knowing
+that you've got the best strategy (at least among those studied here) can't
+hurt!
 
-
-# Code and AI use
-
-The simulator is a small Python package (`python/py99`) with tests for the
-rules in `python/tests`; R drives it through
-[reticulate](https://rstudio.github.io/reticulate/) and does the analysis in
-`R/simulate.R` and `R/plots.R`. 
+One key caveat is worth keeping in mind: humans are not decision rules, and
+we don't play as consistently as a programmed machine does. Could a hybrid of
+these different rules perform better? Maybe! I'll leave it to your intuition
+to decide why that might not be the case.
 
 # Appendix {#sec-appendix .appendix}
 
@@ -444,14 +417,26 @@ taus <- seq(50L, 95L, by = 5L)
 sweep <- cached("threshold_sweep",
   refresh = refresh,
   run_threshold_sweep(py99, taus,
-    opponents = c("random", "aggressive", "hoarder", "lookahead"),
+    opponents = c("random", "aggressive", "hoarder", "kingdump"),
     n_decks = 2000L, seed = seed
   )
 )
 plot_threshold(sweep)
+
+sweep_range <- sweep |>
+  filter(!draw) |>
+  group_by(tau, opponent) |>
+  summarise(p = mean(a_won), .groups = "drop") |>
+  group_by(opponent) |>
+  summarise(range = max(p) - min(p)) |>
+  pull(range) |>
+  max()
 ```
 
-<!-- TODO(Adam): one sentence on what the plot shows (how flat the curves are). -->
+Every curve is close to flat. Against each opponent, the win rate moves by at
+most `r round(100 * sweep_range, 1)` percentage points across the whole range of
+τ, drifting slightly downward as τ rises. The choice of 80 for the main text
+makes little difference.
 
 ## The Bradley-Terry model {#sec-appendix-bt}
 
@@ -481,11 +466,11 @@ $\beta_{\text{Random}} = 0$, which makes every other $\beta_r$ a comparison with
 Random.
 
 **As a logistic regression.** For each game, build a covariate vector
-$x$ with one entry per rule (Random's dropped): $x_r = +1$ if $r$ is A,
+$x$ with one entry per rule (dropping Random): $x_r = +1$ if $r$ is A,
 $x_r = -1$ if $r$ is B, and $0$ otherwise. Then
 $\operatorname{logit} P(y = 1) = x^\top \beta + \gamma f$, an ordinary
 logistic regression with **no intercept**. An intercept would be a bonus for
-being *labelled* A, which has no meaning, since swapping the labels of a game
+being *labeled* A, which has no meaning, since swapping the labels of a game
 flips $y$, $x$ and $f$ together. When a rule plays itself, $x = 0$
 ($\beta_A - \beta_A = 0$), so self-play games only inform $\gamma$.
 
@@ -520,15 +505,18 @@ which `glm(cbind(W, L) ~ 0 + X + f, family = binomial())` maximizes
 
 **Assumptions worth keeping in mind.** One number per rule implies the
 rankings are transitive: if A beats B and B beats C, A should beat C. The
-heatmap is the check on that. The standard errors also treat games as
+win-rate matrix is the check on that. The standard errors also treat games as
 independent, while our design reuses the same shuffled decks across matchups
 (common random numbers), so they are a rough guide rather than exact.
 
-## How games end
+## How long games last {#sec-appendix-length}
 
-One interesting aside I didn't include in the main post - most game match-ups
-tend to end before 20 turns have elapsed for a 1 v 1 matchup. That's a nice 
-property of a game you want to keep moving and not last too long.
+One aside I didn't include in the main post is how long a two-player game
+lasts. The median game is only `r median(games$n_turns)` turns, which is a
+nice property for a game you want to keep moving. Games with a Hoarder in them
+run noticeably longer, especially against Cautious or another Hoarder: a player
+who saves safe cards can keep surviving at 99 for many turns before someone
+finally gets stuck.
 
 ```{r}
 #| label: game-length
@@ -537,6 +525,12 @@ property of a game you want to keep moving and not last too long.
 plot_game_length(games)
 ```
 
-<!-- TODO(Adam): edit to taste. -->
-
-[^1]: With two players, the same player draws and plays again
+[^1]: With two players, the same player draws and plays again.
+[^2]: We play that if you forget to do this you're stuck with only two cards,
+making the game even harder to win!
+[^choose]: $\binom{n}{k}$, read "$n$ choose $k$", is the number of different
+ways to pick $k$ items out of $n$ when order doesn't matter, and equals
+$\frac{n!}{k!\,(n-k)!}$. For example, $\binom{52}{3} = 22{,}100$ is the
+number of different 3-card hands you can be dealt from a 52-card deck. See
+Wikipedia's [binomial coefficient](https://en.wikipedia.org/wiki/Binomial_coefficient)
+article for more.

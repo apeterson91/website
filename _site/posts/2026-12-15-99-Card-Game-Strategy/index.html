@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Adam Peterson">
-<meta name="dcterms.date" content="2026-12-15">
+<meta name="dcterms.date" content="2026-12-12">
 <meta name="description" content="Decision rules for a holiday card game">
 
-<title>A Statistican Plays 99 – Adam Peterson</title>
+<title>A Statistician Plays 99 – Adam Peterson</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -166,7 +166,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../styles.css">
-<meta property="og:title" content="A Statistican Plays 99 – Adam Peterson">
+<meta property="og:title" content="A Statistician Plays 99 – Adam Peterson">
 <meta property="og:description" content="Decision rules for a holiday card game">
 <meta property="og:image" content="index_files/figure-html/example-game-1.png">
 <meta property="og:site_name" content="Adam Peterson">
@@ -391,7 +391,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">A Statistican Plays 99</h1>
+      <h1 class="title">A Statistician Plays 99</h1>
                   <div>
         <div class="description">
           Decision rules for a holiday card game
@@ -418,7 +418,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 15, 2026</p>
+        <p class="date">December 12, 2026</p>
       </div>
     </div>
     
@@ -437,10 +437,10 @@ window.Quarto = {
   <li><a href="#the-holidays-are-card-game-season" id="toc-the-holidays-are-card-game-season" class="nav-link active" data-scroll-target="#the-holidays-are-card-game-season">The holidays are card-game season</a>
   <ul class="collapse">
   <li><a href="#how-to-play-99" id="toc-how-to-play-99" class="nav-link" data-scroll-target="#how-to-play-99">How to play 99</a></li>
-  <li><a href="#the-key-to-stay-bust-free" id="toc-the-key-to-stay-bust-free" class="nav-link" data-scroll-target="#the-key-to-stay-bust-free">The key to stay bust-free</a></li>
+  <li><a href="#the-key-to-staying-bust-free" id="toc-the-key-to-staying-bust-free" class="nav-link" data-scroll-target="#the-key-to-staying-bust-free">The key to staying bust-free</a></li>
   </ul></li>
-  <li><a href="#analytic-results-what-we-can-say-by-hand" id="toc-analytic-results-what-we-can-say-by-hand" class="nav-link" data-scroll-target="#analytic-results-what-we-can-say-by-hand">Analytic Results: What we can say by hand</a></li>
-  <li><a href="#simulation-study" id="toc-simulation-study" class="nav-link" data-scroll-target="#simulation-study">Simulation Study</a>
+  <li><a href="#analytic-results-what-we-can-say-by-hand" id="toc-analytic-results-what-we-can-say-by-hand" class="nav-link" data-scroll-target="#analytic-results-what-we-can-say-by-hand">Analytic results: what we can say by hand</a></li>
+  <li><a href="#simulation-study" id="toc-simulation-study" class="nav-link" data-scroll-target="#simulation-study">Simulation study</a>
   <ul class="collapse">
   <li><a href="#decision-rules" id="toc-decision-rules" class="nav-link" data-scroll-target="#decision-rules">Decision rules</a></li>
   <li><a href="#design" id="toc-design" class="nav-link" data-scroll-target="#design">Design</a></li>
@@ -452,7 +452,6 @@ window.Quarto = {
   <li><a href="#four-at-the-table" id="toc-four-at-the-table" class="nav-link" data-scroll-target="#four-at-the-table">Four at the table</a></li>
   </ul></li>
   <li><a href="#so-is-there-a-best-way-to-play" id="toc-so-is-there-a-best-way-to-play" class="nav-link" data-scroll-target="#so-is-there-a-best-way-to-play">So, is there a best way to play?</a></li>
-  <li><a href="#code-and-ai-use" id="toc-code-and-ai-use" class="nav-link" data-scroll-target="#code-and-ai-use">Code and AI use</a></li>
   
   </ul>
 </nav>
@@ -472,13 +471,13 @@ window.Quarto = {
 -->
 <section id="the-holidays-are-card-game-season" class="level1 page-columns page-full">
 <h1>The holidays are card-game season</h1>
-<p>The holiday season has me feeling all the usual warm feelings that come from seeing family and friends, eating delicious foods and getting to spend time playing games of all sorts. One particular card game I enjoyed this most recent Thanksgiving is called <a href="https://bicyclecards.com/how-to-play/99-ninety-nine">“99”</a>. If you’re not familiar with it, 99 is a great holiday game because it needs one standard card deck and the rules are simple enough to fit on an index card. It also has a simple decision each player has to make on every turn, <em>which of my three cards do I play?</em>. It’s not uncommon that most people playing this game start to notice a specific pattern will help them win - this post examines varying strategies and just how effective they are at helping a competitive 99 player win their family’s holiday game.</p>
+<p>The holiday season has me feeling all the usual warm feelings that come from seeing family and friends, eating delicious foods and getting to spend time playing games of all sorts. One particular card game I enjoyed this most recent Thanksgiving is called <a href="https://bicyclecards.com/how-to-play/99-ninety-nine">“99”</a>. If you’re not familiar with it, 99 is a great holiday game because it needs one standard card deck, the rules are simple and all you really need to know to play is basic addition and subtraction. Most people who play for a while start to notice patterns that seem to help them win. This post puts a few of those strategies to the test and measures just how much they help a competitive 99 player win their family’s holiday game.</p>
 <section id="how-to-play-99" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="how-to-play-99">How to play 99</h2>
 <p>The rules for 99 are straightforward:</p>
 <ol type="1">
 <li>Each player starts holding three cards dealt from a shuffled deck.</li>
-<li>On your turn you play one card onto a shared pile, announce the new running total, according to the rules below and draw a replacement card.</li>
+<li>On your turn you play one card onto a shared pile, announce the new running total (using the card values below), and draw a replacement card.</li>
 <li>The total starts at 0. Whoever pushes the total over 99 is out. Everyone else keeps playing, and the last player left wins.</li>
 </ol>
 <p>The cards change the total like this:</p>
@@ -525,23 +524,17 @@ window.Quarto = {
 </tbody>
 </table>
 <aside>
-The bicycle card game rules has 4 reverse play instead of a jack but the probabilities and strategy we discuss below is the same.
+These are the house rules my family plays. The <a href="https://bicyclecards.com/how-to-play/99-ninety-nine">Bicycle rules</a> differ in a few places: a 4 reverses play instead of a Jack, a 5 adds 5, Jacks add 10, and an Ace counts as 1 or 11. The exact numbers below are for our version, but much of the same logic carries over.
 </aside>
-<!-- TODO(Adam): confirm the open questions from the outline and edit this list
-(each is a setting in python/py99/rules.py):
-  * Ace is always +1 (not 1 or 11)?
-  * The total can go negative (a 10 played at 4 gives -6)? Or clamp at 0?
-  * No passing: if every card busts you, you lose.
-  * Draw back to 3 every turn; reshuffle the discards when the deck runs out. -->
 <p>A few further rule details:</p>
 <ol type="1">
-<li>The total may dip below zero</li>
-<li>You always draw back to three cards,</li>
-<li>The discard pile is reshuffled when the deck runs out</li>
-<li>If every card in your hand would bust you, you are out.</li>
-<li>After a player is eliminated play carries on from the same total to the next player.</li>
+<li>An Ace always counts as 1.</li>
+<li>The total may dip below zero (a 10 played at 4 gives −6).</li>
+<li>You always<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> draw back to three cards, and the discard pile is reshuffled when the deck runs out.</li>
+<li>There is no passing: if every card in your hand would bust you, you are out.</li>
+<li>After a player is eliminated, play carries on from the same total with the next player.</li>
 </ol>
-<p>Here is one simulated game between two hypothetical players using two different kinds of strategies we’ll study later, to make the rules concrete.</p>
+<p>Here is one simulated game between two hypothetical players using two different kinds of strategies we’ll study later.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -557,29 +550,29 @@ The bicycle card game rules has 4 reverse play instead of a jack but the probabi
 </div>
 </div>
 </div>
-<p>This game lasted 24 turns between the two players and we can see a pattern that often characterizes these games. Initially there is a slow ascent in the running total, until some point at which someone plays a king. After that the main goal of each player is to simply avoid “busting” and running the total past 99.</p>
+<p>This game lasted 24 turns, and it shows a pattern that often characterizes these games. Initially there is a slow ascent in the running total, until some point at which someone plays a King. After that the main goal of each player is to simply avoid “busting” and running the total past 99.</p>
 </section>
-<section id="the-key-to-stay-bust-free" class="level2">
-<h2 class="anchored" data-anchor-id="the-key-to-stay-bust-free">The key to stay bust-free</h2>
-<p>Five cards never bust you: 5, 9, 10, Jack and King. Let’s call those the <strong>safe cards</strong>. Everything else is only playable when there is room under 99. This makes the game mechanic really about <em>when to spend your safe cards</em>. In my recent holiday playing I used a straightforward strategy that proved very effective, though as with all things involving random draws and other players’ choices it wasn’t 100% effective. In this post we’ll try to quantify just how effective different strategies are and understand how one might conceptualize their best chance at playing this game.</p>
+<section id="the-key-to-staying-bust-free" class="level2">
+<h2 class="anchored" data-anchor-id="the-key-to-staying-bust-free">The key to staying bust-free</h2>
+<p>Card players call each card value (Ace, 2, 3, …, Jack, Queen, King) a <strong>rank</strong>; a deck has 13 ranks, with four cards of each, one per suit. In this game, five ranks always keep you safe: 5, 9, 10, Jack and King. Let’s call those the <strong>safe cards</strong>. Everything else is only playable when there is room under 99. This makes the game really about <em>when to spend your safe cards</em>. In my recent holiday games I used a straightforward strategy that worked very well, though as with anything involving random draws and other players’ choices, it didn’t win every time. Below we’ll try to quantify just how effective different strategies are and understand how one might conceptualize their best chance at playing this game.</p>
 </section>
 </section>
 <section id="analytic-results-what-we-can-say-by-hand" class="level1">
-<h1>Analytic Results: What we can say by hand</h1>
-<p>We’ll start our analysis by looking at some basic analytic results; what can we say theoretically about the game’s properties with absolute certainty based solely on what we know about the game’s rules.</p>
+<h1>Analytic results: what we can say by hand</h1>
+<p>We’ll start with some basic analytic results: what we can say about the game, based only on its rules.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>p_no_safe <span class="ot">&lt;-</span> <span class="fu">choose</span>(<span class="dv">32</span>, <span class="dv">3</span>) <span class="sc">/</span> <span class="fu">choose</span>(<span class="dv">52</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><strong>Safe cards.</strong> If you count up all the 9’s Kings, Jacks, 5’s and 10’s then you’ll find that there are 20 safe cards in 52. Consequently, a fresh 3-card hand holds no safe card with probability <span class="math inline">\(\binom{32}{3} / \binom{52}{3}
-= 4{,}960 / 22{,}100 \approx 0.224\)</span>. So roughly one in five hands won’t start with a “safe card”. A smart player will try to accrue those as quickly as possible before the total reaches 99 and they become stuck.</p>
+<p><strong>Safe cards.</strong> If you count up all the 5s, 9s, 10s, Jacks and Kings, you’ll find that there are 20 safe cards in 52. Consequently, a fresh 3-card hand holds no safe card with probability <span class="math inline">\(\binom{32}{3} / \binom{52}{3} = 4{,}960
+/ 22{,}100 \approx 0.224\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> So a bit more than one in five hands won’t start with a safe card. A smart player will try to accrue those as quickly as possible in the early stages of the game before the total reaches 99 and they become stuck.</p>
 <p><strong>Forced moves.</strong> At a given total <span class="math inline">\(t\)</span>, a card is “bad” if it would push the total over 99. If <span class="math inline">\(n_{\text{bad}}(t)\)</span> of the 52 cards are bad, a random hand is stuck with probability</p>
 <p><span class="math display">\[
 P(\text{stuck at } t) = \frac{\binom{n_{\text{bad}}(t)}{3}}{\binom{52}{3}}.
 \]</span></p>
-<p>The curve is zero below 89 (a Queen at 89 still lands on 99) and climbs to 0.22 at 99, where every non-safe card is bad. The red points are Monte Carlo estimates from our simulation code. Nice to see the analytic and simulation results agree with one another.</p>
+<p>The curve is zero up to and including 89 (a Queen at 89 still lands on 99) and climbs to 0.22 at 99, where every non-safe card is bad. The red points are Monte Carlo estimates from our simulation code, and it’s reassuring to see the analytic and simulated results agree.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -591,7 +584,7 @@ P(\text{stuck at } t) = \frac{\binom{n_{\text{bad}}(t)}{3}}{\binom{52}{3}}.
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">seed =</span> seed</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cols_to_tibble</span>()</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>) </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_stuck</span>(analytic, simulated)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
@@ -603,17 +596,13 @@ P(\text{stuck at } t) = \frac{\binom{n_{\text{bad}}(t)}{3}}{\binom{52}{3}}.
 </div>
 </div>
 </div>
-<p><strong>Toward an exact answer.</strong> Could we skip simulation and solve for the best decision rule directly? One thought towards that goal is to use an <em>infinite-deck approximation</em>; pretend every card drawn is an independent draw from the 13 possible cards, each with probability <span class="math inline">\(\frac{1}{13}\)</span>. In theory, if there are only two players, everything I need to decide my move is the running total (0 to 99) and the three cards in my hand. Ignoring suits, there are <span class="math inline">\(\binom{15}{3} = 455\)</span> possible hands, so only <span class="math inline">\(100 \times 455 = 45{,}500\)</span> states. For each state we can write down the probability of winning if I play each legal card, and the best rule picks the card with the highest one.</p>
-<p>Here’s how I think about computing those probabilities. If we fix the cards in my hand, all the remaining uncertainty sits with my opponents: the three cards each of them holds and the decision rule they use to pick one. If we also fix a decision rule for them (say they play aggressively), the only thing left that is random is the draw that fills their hand. Averaging over those draws tells us, for each card I could play, the probability that it leads to a win against that style of play. Picking the card with the highest probability is the <em>best response</em> to that opponent.</p>
-<p>A few caveats keep this from being a one-liner. “Leads to a win” has to assume I keep playing well afterwards, with the replacement cards I draw too. Since a 5 or a 10 lowers the total, a 9 or a Jack leaves it alone, and a King jumps straight to 99, the game can loop, so there is no clean last move to work backward from. Instead we would make repeated passes over all the states (value iteration) until the win probabilities settle. An opponent’s hand also isn’t a fresh random draw each turn. It builds up under their own rule: someone who hoards safe cards is usually holding a few. Letting the opponent best-respond back, and repeating until neither of us wants to change, deals with that. Finally, with elimination a game with <span class="math inline">\(n\)</span> players only ever turns into one with <span class="math inline">\(n - 1\)</span>, so we could solve heads-up first and build up from there.</p>
-<p>That is a post of its own, so here we take the simpler road and simulate. I’ll come back to the exact solution, and how close the strategies below get to it, in a future post if possible.</p>
+<p>While the two results above flesh out some basic intuitions about the game, they don’t tell us which decision rule to follow when it’s our turn. We’ll look at simulation results below that show us, empirically, how different decision rules play out. It’s fair to ask whether we could skip simulation and solve for the best decision rule directly. The short answer is not easily: the game loops (5s and 10s lower the total, and 9s and Jacks leave it alone), the deck is finite, and we can’t see our opponents’ cards. In principle a simplified two-player version can be solved, and I’ll explore that in a follow-up post. For now, we’ll be satisfied with simulations.</p>
 </section>
 <section id="simulation-study" class="level1">
-<h1>Simulation Study</h1>
-<p>With a finite deck, and three or more players the state space is far too large to solve exactly, so from here on we simulate.</p>
+<h1>Simulation study</h1>
 <section id="decision-rules" class="level2">
 <h2 class="anchored" data-anchor-id="decision-rules">Decision rules</h2>
-<p>A <em>decision rule</em> is a function from what a player can see (their hand, the running total, the cards played since the last reshuffle, and how many players are left) to the card they play. In my own play, for example, I found that I always wanted to hold onto as many of the “safe” cards as possible so that when we reached 99 I would be ready to save myself for as long as possible from a “bust hand”. Additionally, I would always play my highest ranked card as soon as possible if it it was a valid play, to heighten my chances - the same logic shown above in the “forced moves” plot. I call this strategy the “Hoarder” rule below and list a few other variants alongside it for comparison. You can see how these are implemented as python classes with a <code>choose()</code> method in the github repo.</p>
+<p>A <em>decision rule</em> is a function from what a player can see (their hand, the running total, the cards played since the last reshuffle, and how many players are left) to the card they play. This is a more formal term for what we might consider a player’s strategy. In my own play, for example, I always wanted to hold onto as many safe cards as possible, so that once we reached 99 I could hold off a “bust hand” for as long as possible. I also played my highest-value non-safe card whenever it was legal, pushing the total up toward the zone where, as the forced-moves plot shows, my opponent’s chance of being stuck climbs quickly. I call this strategy the “Hoarder” rule below and list a few other rules alongside it for comparison. Each one is a Python class with a <code>choose()</code> method in the <a href="https://github.com/apeterson91/website/tree/master/posts/2026-12-15-99-Card-Game-Strategy/python/py99/strategies.py">GitHub repo</a>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -654,28 +643,20 @@ P(\text{stuck at } t) = \frac{\binom{n_{\text{bad}}(t)}{3}}{\binom{52}{3}}.
 <td style="text-align: left;">One tunable knob</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">King-dump</td>
+<td style="text-align: left;">KingDump</td>
 <td style="text-align: left;">Play a King as soon as you hold one, otherwise Hoarder</td>
 <td style="text-align: left;">Is setting 99 early a weapon or a waste?</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Lookahead</td>
-<td style="text-align: left;">The card that maximizes the chance the next player has no legal card, given the cards seen so far</td>
-<td style="text-align: left;">Does card counting pay off?</td>
-</tr>
 </tbody>
 </table>
-<!-- TODO(Adam): check the tie-breaking choices in python/py99/strategies.py.
-In particular, the order Hoarder gives up safe cards (9/J first, then 5, then
-10, King last), and that Lookahead treats the next player's hand as a fresh
-draw from the unseen cards. -->
+<p>One detail matters for the rules above. When Hoarder is forced to spend a safe card, it keeps the total as high as possible (a 9 or Jack first, then a 5, then a 10) and saves the King for last.</p>
 <p>The main question is whether Hoarder, or a tuned Threshold(τ), beats the simpler rules, and by how much.</p>
 <p>We tried thresholds from τ = 50 to 95 against several opponents and the outcome barely moved (see <a href="#fig-threshold-sweep" class="quarto-xref">Figure&nbsp;1</a> in the <a href="#sec-appendix-threshold">appendix</a>), so from here on we use Threshold(80).</p>
 </section>
 <section id="design" class="level2">
 <h2 class="anchored" data-anchor-id="design">Design</h2>
 <ul>
-<li><strong>Two-player match up.</strong> We shuffle 5,000 decks. Every pair of rules plays each deck twice, once with each rule going first, for 10,000 games per matchup. That is enough for a Monte Carlo standard error of at most 0.005 on a win rate. Each rule also plays a copy of itself the same way, which measures the first-player advantage with the rule held fixed.</li>
+<li><strong>Two-player matchups.</strong> We shuffle 5,000 decks. Every pair of rules plays each deck twice, once with each rule going first, for 10,000 games per matchup. That is enough for a Monte Carlo standard error of at most 0.005 on a win rate. Each rule also plays a copy of itself the same way, which measures the first-player advantage with the rule held fixed.</li>
 <li><strong>Common random numbers.</strong> Every matchup uses the same set of shuffled decks, so differences between matchups come from the strategies, not from luck of the deal. Within a deck, each rule is dealt the same hand in both games; only who leads changes.</li>
 <li><strong>Four-player tables</strong> with mixed rules: 2,500 shuffled decks, each played four times with the seats rotated so every rule sits in every seat (and leads once), for 10,000 games played to the last player standing.</li>
 <li><strong>Reproducibility.</strong> One seed (1999) is set in R and passed to Python.</li>
@@ -695,7 +676,7 @@ draw from the unseen cards. -->
 <h1>Results</h1>
 <section id="head-to-head" class="level2">
 <h2 class="anchored" data-anchor-id="head-to-head">Head to head</h2>
-<p>We’ll start our analysis with two player games, since they offer a clean comparison, and it is also how every multi-player game ends.</p>
+<p>We’ll start with two-player games, since they offer a clean comparison and every multi-player game ends as one.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -714,20 +695,31 @@ draw from the unseen cards. -->
 </figure>
 </div>
 </div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pct <span class="ot">&lt;-</span> \(x) scales<span class="sc">::</span><span class="fu">percent</span>(x, <span class="at">accuracy =</span> <span class="dv">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>hoarder_p <span class="ot">&lt;-</span> wm <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(strategy_a <span class="sc">==</span> <span class="st">"Hoarder"</span>, <span class="sc">!</span>self_play) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(p)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>aggr_vs_cautious <span class="ot">&lt;-</span> wm <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(strategy_a <span class="sc">==</span> <span class="st">"Aggressive"</span>, strategy_b <span class="sc">==</span> <span class="st">"Cautious"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-<p>In the plot above we can see that the “Hoarder” strategy does the best when comparing across different play styles, winning anywhere from 3% to 27% more than a 50% random win rate. However, it is less effective than a match-up between an aggressive play strategy and a cautious one as we can see on the left hand side of the plot.</p>
+<p>Hoarder is the only rule that beats every other rule head to head, winning between 53% and 73% of its games depending on the opponent. Its edge over the stronger rules is modest, though. The most lopsided matchup in the plot doesn’t involve Hoarder at all: Aggressive beats Cautious 77% of the time, because Cautious is the weakest rule in the set.</p>
 </section>
 <section id="one-strength-score-per-rule" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="one-strength-score-per-rule">One strength score per rule</h2>
-<p>A win-rate matrix is hard to summarize, so we fit a <strong>Bradley-Terry model</strong> <span class="citation" data-cites="bradley1952rank">(<a href="#ref-bradley1952rank" role="doc-biblioref">Bradley and Terry 1952</a>)</span>. Each rule <span class="math inline">\(i\)</span> gets a strength <span class="math inline">\(s_i &gt; 0\)</span>, and</p>
+<p>If we want an easier way to summarize the matrix above, we can use a <strong>Bradley-Terry model</strong> <span class="citation" data-cites="bradley1952rank">(<a href="#ref-bradley1952rank" role="doc-biblioref">Bradley and Terry 1952</a>)</span>. Each rule <span class="math inline">\(i\)</span> gets a strength <span class="math inline">\(s_i &gt; 0\)</span>, and</p>
 <p><span class="math display">\[
 P(i \text{ beats } j) = \frac{s_i}{s_i + s_j}.
 \]</span></p>
-<p>Writing <span class="math inline">\(\beta_i = \log s_i\)</span> turns this into a logistic regression, <span class="math inline">\(\operatorname{logit} P(i \text{ beats } j) = \beta_i - \beta_j\)</span>, fit to the game outcomes with Random fixed at <span class="math inline">\(\beta = 0\)</span>. We also add a term for who went first; the full model, written in the notation of our A-versus-B game records, is in the <a href="#sec-appendix-bt">appendix</a>. The <a href="https://cran.r-project.org/package=BradleyTerry2">BradleyTerry2</a> package fits the same model <span class="citation" data-cites="turner2012bradley">(<a href="#ref-turner2012bradley" role="doc-biblioref">Turner and Firth 2012</a>)</span>; here a plain <code>glm()</code> keeps the setup visible.</p>
+<p>Writing <span class="math inline">\(\beta_i = \log s_i\)</span> turns this into a logistic regression, <span class="math inline">\(\operatorname{logit} P(i \text{ beats } j) = \beta_i - \beta_j\)</span>, fit to the game outcomes with Random fixed at <span class="math inline">\(\beta = 0\)</span>. We also add a term for who went first; the full model, written in the notation of our A-versus-B game records, is in the <a href="#sec-appendix-bt">appendix</a>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_bt</span>(bt<span class="sc">$</span>strengths)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>first <span class="ot">&lt;-</span> bt<span class="sc">$</span>first_player</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_bt</span>(bt<span class="sc">$</span>strengths)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -738,28 +730,22 @@ P(i \text{ beats } j) = \frac{s_i}{s_i + s_j}.
 </div>
 </div>
 </div>
-<p>In the above plot we see the same pattern reduced to a one strategy v. one comparison. The Hoarder strategy I used is the best in this set-up with the others trailing behind and the “Cautious” strategy inferior even to a random choice rule.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>first <span class="ot">&lt;-</span> bt<span class="sc">$</span>first_player</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<p>The plot above shows each rule’s strength along with its uncertainty interval. We can see here that the Hoarder strategy comes out on top, even when taking into account uncertainty associated with random sampling from card decks.</p>
 <aside>
-The log-odds gap between going first and going second is 0.157 (SE 0.009). Between two equally strong players, the one who goes first wins 52.0% of the time.
+The log-odds gap between going first and going second is 0.145 (SE 0.009). Between two equally strong players, the one who goes first wins 51.8% of the time.
 </aside>
-<!-- TODO(Adam): every strategy here only plays legal cards, so every bust is
-"forced" (no legal card). The interesting story is *why* a player ran out of
-safe cards. A follow-up could track how many safe cards each rule spent before
-the total passed 89. -->
+<!-- Follow-up idea (from the original TODO): every strategy here only plays
+legal cards, so every bust is "forced" (no legal card). The interesting story
+is *why* a player ran out of safe cards. A follow-up could track how many safe
+cards each rule spent before the total passed 89. -->
 </section>
 <section id="four-at-the-table" class="level2">
 <h2 class="anchored" data-anchor-id="four-at-the-table">Four at the table</h2>
-<p>With more players the game runs in stages. Each bust knocks one player out and play carries on from the same total, until two are left and the endgame is 1 v. 1. Here is one four-player game, with each knockout marked by an X.</p>
+<p>With more players the game runs in stages. Each bust knocks one player out and play carries on from the same total, until two are left and the endgame is one-on-one. Here is one four-player game, with each knockout marked by an X.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>table_specs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hoarder"</span>, <span class="st">"lookahead"</span>, <span class="st">"aggressive"</span>, <span class="st">"random"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>table_specs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hoarder"</span>, <span class="st">"kingdump"</span>, <span class="st">"aggressive"</span>, <span class="st">"random"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>example_4p <span class="ot">&lt;-</span> <span class="fu">run_example_game</span>(py99, table_specs, <span class="at">seed =</span> seed)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_example_game</span>(example_4p, <span class="at">card_size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -772,7 +758,7 @@ the total passed 89. -->
 </div>
 </div>
 </div>
-<p>Now we’ll simulate 10,000 games from 2,500 decks switching who goes first on each deck.</p>
+<p>Below you’ll see the results from 10,000 simulated games from 2,500 decks, rotating the seats on each deck so every rule leads once.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -781,7 +767,7 @@ the total passed 89. -->
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run_tables</span>(py99, table_specs, <span class="at">n_decks =</span> <span class="dv">2500</span>L, <span class="at">seed =</span> seed)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>tbl <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>tbl_summary <span class="ot">&lt;-</span> tbl <span class="sc">|&gt;</span></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>draw) <span class="sc">|&gt;</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(strategy) <span class="sc">|&gt;</span></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
@@ -790,13 +776,15 @@ the total passed 89. -->
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_place   =</span> <span class="fu">median</span>(place),</span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_win         =</span> <span class="fu">sqrt</span>(win_rate <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> win_rate) <span class="sc">/</span> <span class="fu">n</span>())</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(win_rate)) <span class="sc">|&gt;</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(win_rate, first_out_rate, se_win),</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>                \(x) scales<span class="sc">::</span><span class="fu">percent</span>(x, <span class="at">accuracy =</span> <span class="fl">0.1</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Strategy"</span>, <span class="st">"Win rate"</span>, <span class="st">"First out"</span>,</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Median place"</span>, <span class="st">"SE (win)"</span></span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">align =</span> <span class="st">"lrrrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(win_rate))</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>tbl_summary <span class="sc">|&gt;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(win_rate, first_out_rate, se_win),</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>                \(x) scales<span class="sc">::</span><span class="fu">percent</span>(x, <span class="at">accuracy =</span> <span class="fl">0.1</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Strategy"</span>, <span class="st">"Win rate"</span>, <span class="st">"First out"</span>,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Median place"</span>, <span class="st">"SE (win)"</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">align =</span> <span class="st">"lrrrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -812,29 +800,29 @@ the total passed 89. -->
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Hoarder</td>
-<td style="text-align: right;">34.1%</td>
-<td style="text-align: right;">17.0%</td>
+<td style="text-align: right;">34.3%</td>
+<td style="text-align: right;">16.9%</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0.5%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Lookahead</td>
-<td style="text-align: right;">29.0%</td>
-<td style="text-align: right;">18.6%</td>
+<td style="text-align: left;">KingDump</td>
+<td style="text-align: right;">28.4%</td>
+<td style="text-align: right;">18.7%</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0.5%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Aggressive</td>
-<td style="text-align: right;">26.4%</td>
-<td style="text-align: right;">24.0%</td>
+<td style="text-align: right;">26.8%</td>
+<td style="text-align: right;">23.8%</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0.4%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Random</td>
-<td style="text-align: right;">10.5%</td>
-<td style="text-align: right;">40.4%</td>
+<td style="text-align: right;">10.4%</td>
+<td style="text-align: right;">40.6%</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0.3%</td>
 </tr>
@@ -856,16 +844,13 @@ the total passed 89. -->
 </div>
 </div>
 </div>
-<p>If the four rules were equally good, each would win 25% of games, go out first 25% of the time, and finish in each place equally often but here again, we see that the Hoarder strategy has a strong advantage, even against the “Lookahead” counting cards strategy the “Hoarder” wins 34% of the time and is the least likely to bust first.</p>
+<p>If the four rules were equally good, each would win 25% of games, go out first 25% of the time, and finish in each place equally often. Instead, Hoarder again has a clear advantage. KingDump finishes second. It plays exactly like Hoarder except that it spends its Kings right away, and that one difference costs it about 6 percentage points of wins, which suggests that spending a King early is more a waste than a weapon.</p>
 </section>
 </section>
 <section id="so-is-there-a-best-way-to-play" class="level1">
 <h1>So, is there a best way to play?</h1>
-<p>So my intuition was right, born out here by the analytical and simulated results: if you want to maximize your odds of winning 99 you need to save your safe cards as much as possible and play your highest ranking cards for as long as you’re able to!</p>
-</section>
-<section id="code-and-ai-use" class="level1">
-<h1>Code and AI use</h1>
-<p>The simulator is a small Python package (<code>python/py99</code>) with tests for the rules in <code>python/tests</code>; R drives it through <a href="https://rstudio.github.io/reticulate/">reticulate</a> and does the analysis in <code>R/simulate.R</code> and <code>R/plots.R</code>.</p>
+<p>My intuition was right, and both the analytic and the simulated results bear it out: if you want to maximize your odds of winning 99, save your safe cards for as long as you can and play your highest non-safe cards while you’re able to. Obviously in your own game, you’ll have a different combination of styles and strategies, so this strategy may prove more or less effective. Still, knowing that you’ve got the best strategy (at least among those studied here) can’t hurt!</p>
+<p>One key caveat is worth keeping in mind: humans are not decision rules, and we don’t play as consistently as a programmed machine does. Could a hybrid of these different rules perform better? Maybe! I’ll leave it to your intuition to decide why that might not be the case.</p>
 </section>
 
 
@@ -882,11 +867,20 @@ the total passed 89. -->
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sweep <span class="ot">&lt;-</span> <span class="fu">cached</span>(<span class="st">"threshold_sweep"</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">refresh =</span> refresh,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run_threshold_sweep</span>(py99, taus,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">opponents =</span> <span class="fu">c</span>(<span class="st">"random"</span>, <span class="st">"aggressive"</span>, <span class="st">"hoarder"</span>, <span class="st">"lookahead"</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">opponents =</span> <span class="fu">c</span>(<span class="st">"random"</span>, <span class="st">"aggressive"</span>, <span class="st">"hoarder"</span>, <span class="st">"kingdump"</span>),</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_decks =</span> <span class="dv">2000</span>L, <span class="at">seed =</span> seed</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_threshold</span>(sweep)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_threshold</span>(sweep)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>sweep_range <span class="ot">&lt;-</span> sweep <span class="sc">|&gt;</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>draw) <span class="sc">|&gt;</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(tau, opponent) <span class="sc">|&gt;</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">p =</span> <span class="fu">mean</span>(a_won), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(opponent) <span class="sc">|&gt;</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">range =</span> <span class="fu">max</span>(p) <span class="sc">-</span> <span class="fu">min</span>(p)) <span class="sc">|&gt;</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(range) <span class="sc">|&gt;</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-threshold-sweep" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -901,7 +895,7 @@ Figure&nbsp;1: Win rate of Threshold(τ) by τ against several opponents, with 9
 </div>
 </div>
 </div>
-<!-- TODO(Adam): one sentence on what the plot shows (how flat the curves are). -->
+<p>Every curve is close to flat. Against each opponent, the win rate moves by at most 3.6 percentage points across the whole range of τ, drifting slightly downward as τ rises. The choice of 80 for the main text makes little difference.</p>
 </section>
 <section id="sec-appendix-bt" class="level2">
 <h2 class="anchored" data-anchor-id="sec-appendix-bt">The Bradley-Terry model</h2>
@@ -919,7 +913,7 @@ P(y = 1 \mid A, B, f)
 \]</span></p>
 <p>With <span class="math inline">\(\gamma = 0\)</span> this is the familiar <span class="math inline">\(P(A \text{ beats } B) = s_A / (s_A + s_B)\)</span> from the main text.</p>
 <p><strong>Identifiability.</strong> Only differences <span class="math inline">\(\beta_A - \beta_B\)</span> enter the model, so adding a constant to every <span class="math inline">\(\beta\)</span> changes nothing. We fix <span class="math inline">\(\beta_{\text{Random}} = 0\)</span>, which makes every other <span class="math inline">\(\beta_r\)</span> a comparison with Random.</p>
-<p><strong>As a logistic regression.</strong> For each game, build a covariate vector <span class="math inline">\(x\)</span> with one entry per rule (Random’s dropped): <span class="math inline">\(x_r = +1\)</span> if <span class="math inline">\(r\)</span> is A, <span class="math inline">\(x_r = -1\)</span> if <span class="math inline">\(r\)</span> is B, and <span class="math inline">\(0\)</span> otherwise. Then <span class="math inline">\(\operatorname{logit} P(y = 1) = x^\top \beta + \gamma f\)</span>, an ordinary logistic regression with <strong>no intercept</strong>. An intercept would be a bonus for being <em>labelled</em> A, which has no meaning, since swapping the labels of a game flips <span class="math inline">\(y\)</span>, <span class="math inline">\(x\)</span> and <span class="math inline">\(f\)</span> together. When a rule plays itself, <span class="math inline">\(x = 0\)</span> (<span class="math inline">\(\beta_A - \beta_A = 0\)</span>), so self-play games only inform <span class="math inline">\(\gamma\)</span>.</p>
+<p><strong>As a logistic regression.</strong> For each game, build a covariate vector <span class="math inline">\(x\)</span> with one entry per rule (dropping Random): <span class="math inline">\(x_r = +1\)</span> if <span class="math inline">\(r\)</span> is A, <span class="math inline">\(x_r = -1\)</span> if <span class="math inline">\(r\)</span> is B, and <span class="math inline">\(0\)</span> otherwise. Then <span class="math inline">\(\operatorname{logit} P(y = 1) = x^\top \beta + \gamma f\)</span>, an ordinary logistic regression with <strong>no intercept</strong>. An intercept would be a bonus for being <em>labeled</em> A, which has no meaning, since swapping the labels of a game flips <span class="math inline">\(y\)</span>, <span class="math inline">\(x\)</span> and <span class="math inline">\(f\)</span> together. When a rule plays itself, <span class="math inline">\(x = 0\)</span> (<span class="math inline">\(\beta_A - \beta_A = 0\)</span>), so self-play games only inform <span class="math inline">\(\gamma\)</span>.</p>
 <p><strong>Fitting.</strong> Games with the same A, B and <span class="math inline">\(f\)</span> share a success probability, so we collapse them to <span class="math inline">\(W\)</span> wins and <span class="math inline">\(L\)</span> losses for A. The likelihood is a product of binomials,</p>
 <p><span class="math display">\[
 \prod_{(A, B, f)} \binom{W + L}{W}\, p_{ABf}^{\,W} (1 - p_{ABf})^{L},
@@ -928,16 +922,16 @@ P(y = 1 \mid A, B, f)
 <p>which <code>glm(cbind(W, L) ~ 0 + X + f, family = binomial())</code> maximizes (<code>fit_bradley_terry()</code> in <code>R/simulate.R</code>). The <a href="https://cran.r-project.org/package=BradleyTerry2">BradleyTerry2</a> function <code>BTm()</code> fits the same model <span class="citation" data-cites="turner2012bradley">(<a href="#ref-turner2012bradley" role="doc-biblioref">Turner and Firth 2012</a>)</span>.</p>
 <p><strong>Reading the estimates.</strong></p>
 <ul>
-<li><span class="math inline">\(\beta_A - \beta_B\)</span> is the log-odds that A beats B with the seat order averaged out (<span class="math inline">\(f = 0\)</span>). For example, the top-ranked rule against Random: <span class="math inline">\(\operatorname{logit}^{-1}(\hat\beta) =\)</span> 71.0%.</li>
+<li><span class="math inline">\(\beta_A - \beta_B\)</span> is the log-odds that A beats B with the seat order averaged out (<span class="math inline">\(f = 0\)</span>). For example, the top-ranked rule against Random: <span class="math inline">\(\operatorname{logit}^{-1}(\hat\beta) =\)</span> 71.1%.</li>
 <li><span class="math inline">\(e^{\beta_A - \beta_B}\)</span> is the odds ratio of A beating B.</li>
 <li>The log-odds gap between going first and going second is <span class="math inline">\(2\gamma\)</span>, and between two equally strong rules the first player wins with probability <span class="math inline">\(\operatorname{logit}^{-1}(\gamma)\)</span>.</li>
 <li>The 95% intervals in the strengths plot are Wald intervals, <span class="math inline">\(\hat\beta_r \pm 1.96\,\widehat{\text{SE}}\)</span>, for each rule <em>against Random</em>. Comparing two other rules needs the covariance between their estimates (<code>vcov(bt$fit)</code>).</li>
 </ul>
-<p><strong>Assumptions worth keeping in mind.</strong> One number per rule implies the rankings are transitive: if A beats B and B beats C, A should beat C. The heatmap is the check on that. The standard errors also treat games as independent, while our design reuses the same shuffled decks across matchups (common random numbers), so they are a rough guide rather than exact.</p>
+<p><strong>Assumptions worth keeping in mind.</strong> One number per rule implies the rankings are transitive: if A beats B and B beats C, A should beat C. The win-rate matrix is the check on that. The standard errors also treat games as independent, while our design reuses the same shuffled decks across matchups (common random numbers), so they are a rough guide rather than exact.</p>
 </section>
-<section id="how-games-end" class="level2">
-<h2 class="anchored" data-anchor-id="how-games-end">How games end</h2>
-<p>One interesting aside I didn’t include in the main post - most game match-ups tend to end before 20 turns have elapsed for a 1 v 1 matchup. That’s a nice property of a game you want to keep moving and not last too long.</p>
+<section id="sec-appendix-length" class="level2">
+<h2 class="anchored" data-anchor-id="sec-appendix-length">How long games last</h2>
+<p>One aside I didn’t include in the main post is how long a two-player game lasts. The median game is only 21 turns, which is a nice property for a game you want to keep moving. Games with a Hoarder in them run noticeably longer, especially against Cautious or another Hoarder: a player who saves safe cards can keep surviving at 99 for many turns before someone finally gets stuck.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -952,7 +946,6 @@ P(y = 1 \mid A, B, f)
 </div>
 </div>
 </div>
-<!-- TODO(Adam): edit to taste. -->
 
 
 
@@ -967,7 +960,9 @@ Turner, Heather, and David Firth. 2012. <span>“Bradley-Terry Models in <span>R
 </div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>With two players, the same player draws and plays again<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>With two players, the same player draws and plays again.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>We play that if you forget to do this you’re stuck with only two cards, making the game even harder to win!<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><span class="math inline">\(\binom{n}{k}\)</span>, read “<span class="math inline">\(n\)</span> choose <span class="math inline">\(k\)</span>”, is the number of different ways to pick <span class="math inline">\(k\)</span> items out of <span class="math inline">\(n\)</span> when order doesn’t matter, and equals <span class="math inline">\(\frac{n!}{k!\,(n-k)!}\)</span>. For example, <span class="math inline">\(\binom{52}{3} = 22{,}100\)</span> is the number of different 3-card hands you can be dealt from a 52-card deck. See Wikipedia’s <a href="https://en.wikipedia.org/wiki/Binomial_coefficient">binomial coefficient</a> article for more.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

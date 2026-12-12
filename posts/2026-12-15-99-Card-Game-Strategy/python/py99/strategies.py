@@ -4,7 +4,7 @@ Every strategy implements `choose(hand, state, rng) -> index into hand`. The
 game only calls it when at least one card in the hand is legal, and every
 strategy here only ever returns a legal card.
 
-Rules (see section 2b of the post):
+Rules (see the Decision rules section of the post):
 
     Random       any legal card, uniformly
     Cautious     legal card that raises the total least
@@ -14,8 +14,6 @@ Rules (see section 2b of the post):
                  forced, and spend the King last
     Threshold(t) Aggressive while total < t, Hoarder from t on
     KingDump     play a King as soon as you hold one, otherwise Hoarder
-    Lookahead    card that maximizes the chance the next player is stuck,
-                 given the cards seen since the last reshuffle
 
 Build one from a short text spec with `make_strategy("threshold:80")`.
 """
@@ -23,10 +21,8 @@ Build one from a short text spec with `make_strategy("threshold:80")`.
 from __future__ import annotations
 
 import random
-from collections import Counter
-from math import comb
 
-from .cards import Card, full_deck
+from .cards import Card
 from .player import GameState
 
 
@@ -122,61 +118,6 @@ class KingDump(Strategy):
         return self._fallback.choose(hand, state, rng)
 
 
-class Lookahead(Strategy):
-    """Card counting, one move deep.
-
-    For each legal card, compute the new total t' and the probability that a
-    random hand of `hand_size` cards from the *unseen* cards has nothing legal
-    at t'. Unseen = full deck minus my hand minus cards played since the last
-    reshuffle. That probability is hypergeometric:
-
-        P(stuck at t') = C(n_bad, k) / C(n_unseen, k)
-
-    where n_bad is the number of unseen cards that would bust at t'.
-
-    Approximations (worth a sentence in the post):
-      * the next player's hand is treated as a fresh draw from unseen cards,
-        even though it was dealt earlier;
-      * in heads-up play a Jack gives *me* another turn, but we still score it
-        as if the opponent moves next.
-    Ties are broken with the Hoarder ordering.
-    """
-
-    name = "Lookahead"
-
-    def __init__(self):
-        self._tiebreak = Hoarder()
-
-    def choose(self, hand, state, rng):
-        rules = state.rules
-        unseen = Counter(c.rank for c in full_deck())
-        unseen.subtract(c.rank for c in hand)
-        unseen.subtract(c.rank for c in state.seen)
-        n_unseen = sum(max(v, 0) for v in unseen.values())
-        k = rules.hand_size
-
-        def p_stuck(card: Card) -> float:
-            t_new = rules.apply(card, state.total)
-            n_bad = sum(
-                max(n, 0)
-                for rank, n in unseen.items()
-                if rules._apply_rank(rank, t_new) > rules.max_total
-            )
-            if n_unseen < k:
-                return 0.0
-            return comb(n_bad, k) / comb(n_unseen, k)
-
-        legal = self.legal(hand, state)
-        scores = {i: p_stuck(hand[i]) for i in legal}
-        best = max(scores.values())
-        tied = [i for i in legal if abs(scores[i] - best) < 1e-12]
-        if len(tied) == 1:
-            return tied[0]
-        # Let Hoarder pick among the tied cards only.
-        sub_hand = [hand[i] for i in tied]
-        return tied[self._tiebreak.choose(sub_hand, state, rng)]
-
-
 REGISTRY = {
     "random": RandomStrategy,
     "cautious": Cautious,
@@ -184,7 +125,6 @@ REGISTRY = {
     "hoarder": Hoarder,
     "threshold": Threshold,
     "kingdump": KingDump,
-    "lookahead": Lookahead,
 }
 
 

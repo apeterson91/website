@@ -145,7 +145,7 @@ class TestGameFlow(unittest.TestCase):
     def test_common_random_numbers(self):
         # The deck depends on the seed only, not on who is playing.
         a = Game(["random", "hoarder"], seed=5)
-        b = Game(["cautious", "lookahead"], seed=5)
+        b = Game(["cautious", "kingdump"], seed=5)
         self.assertEqual(a.deck.cards, b.deck.cards)
 
     def test_elimination_mode(self):
@@ -189,7 +189,7 @@ class TestGameFlow(unittest.TestCase):
 
     def test_eliminated_player_never_plays_again(self):
         for seed in range(100):
-            g = Game(["random", "hoarder", "aggressive", "lookahead"], seed=seed)
+            g = Game(["random", "hoarder", "aggressive", "kingdump"], seed=seed)
             res = g.play()
             order = [int(x) for x in res["elimination_order"].split(",")]
             self.assertEqual(len(order), 3)
@@ -251,10 +251,6 @@ class TestStrategies(unittest.TestCase):
 
     def test_king_dump(self):
         self.assertEqual(make_strategy("kingdump").choose([c("3"), c("K")], self.state(10), None), 1)
-
-    def test_lookahead_prefers_pressure(self):
-        # King -> 99 leaves the next player needing a safe card; 2 -> 52 does not.
-        self.assertEqual(make_strategy("lookahead").choose([c("2"), c("K")], self.state(50), None), 1)
 
     def test_make_strategy_errors(self):
         with self.assertRaises(ValueError):
